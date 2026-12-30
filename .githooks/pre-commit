@@ -1,0 +1,9 @@
+#!/bin/sh
+set -eu
+git diff --cached --quiet -- resume resume.html assets scripts/pdf.cjs scripts/print.css index.html about.html work && exit 0
+git diff --quiet -- resume resume.html assets scripts/pdf.cjs scripts/print.css index.html about.html work || { echo "Unstaged portfolio changes. Stage or stash them before generating the PDF."; exit 1; }
+if ! node -e 'require.resolve("playwright")' 2>/dev/null; then
+  export NODE_PATH="$(node -p 'require("path").join(require("os").homedir(),".cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules")')"
+fi
+node scripts/pdf.cjs
+git add -- assets/jongho-lee-portfolio.pdf
