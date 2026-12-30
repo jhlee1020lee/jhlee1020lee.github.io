@@ -1792,7 +1792,7 @@ a.project-visual {
   align-items: center;
   justify-content: center;
   gap: clamp(2rem, 5vw, 5rem);
-  padding-block: clamp(3rem, 6vw, 6rem);
+  padding-block: clamp(2.25rem, calc(6vw - 1.375rem), 4.625rem);
 }
 .home-intro .hero-title { font-size: clamp(3.3rem, 6vw, 5.6rem); }
 .home-summary {
@@ -1801,6 +1801,34 @@ a.project-visual {
   font-size: clamp(1rem, 1.45vw, 1.23rem);
   line-height: 1.55;
 }
+.home-experience {
+  display: flex;
+  width: fit-content;
+  max-width: 100%;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .35rem 1rem;
+  margin-top: 1.3rem;
+  font-size: clamp(.9375rem, 1.2vw, 1.0625rem);
+  line-height: 1.5;
+  letter-spacing: -.01em;
+  text-decoration: none;
+}
+.experience-role strong { font-weight: 600; }
+.home-experience:hover .experience-role,
+.home-experience:focus-visible .experience-role {
+  text-decoration: underline;
+  text-underline-offset: .24em;
+}
+.experience-period {
+  display: inline-flex;
+  align-items: baseline;
+  color: #515151;
+  font-size: .86em;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.experience-period .arrow { color: #111; margin-left: .55rem; font-size: 1.15em; }
 .home-portrait { width: 100%; height: auto; }
 .about-teaser:has(.home-pitch) {
   align-items: start;
@@ -1816,10 +1844,20 @@ a.project-visual {
   .home-intro {
     grid-template-columns: minmax(0,1fr) clamp(74px,24vw,130px);
     gap: 1.1rem;
-    padding-block: 2.25rem;
+    padding-block: 1.85rem 2rem;
   }
   .home-heading { display: contents; }
   .home-intro .hero-title { font-size: clamp(1.75rem,7.15vw,2.9rem); grid-column: 1; }
   .home-portrait { grid-column: 2; grid-row: 1; }
   .home-summary { grid-column: 1/-1; grid-row: 2; margin-top: 0; }
+  .home-experience {
+    grid-column: 1/-1;
+    grid-row: 3;
+    margin-top: 0;
+    font-size: .9rem;
+    gap: .25rem .8rem;
+  }
+}
+@media (max-width: 370px) {
+  .home-experience { flex-direction: column; }
 }
