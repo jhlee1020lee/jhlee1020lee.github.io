@@ -1,0 +1,6 @@
+html:lang(ko) body {word-break:keep-all;overflow-wrap:anywhere}
+:lang(ko) .hero-title {font-size:clamp(36px,5.1vw,78px);line-height:1.2}
+:lang(ko) :is(.project-title,.section-title,.footer-title,h2,h3) {line-height:1.22}
+:lang(ko) .project-title {font-size:clamp(30px,3.6vw,58px)}
+:lang(ko) .footer-links {flex-wrap:wrap}
+@media(max-width:600px){html:lang(ko) .home-intro .hero-title{font-size:7.8vw}}
